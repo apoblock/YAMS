@@ -45,7 +45,13 @@ It replaces the YAMS vendordep you have, and shows up as **Yet Another Mechanism
 Only the newest dev build is kept. If a build says it cannot find a dev version of YAMS, install the dev URL again to get the newest one. Use a release at competitions.
 {% endhint %}
 
-Nothing yet.
+### Changed
+
+* YAMS now needs WPILib `2027.1-1.0-beta`. Its vendordeps have the beta's `wpilibVersion` key, so they no longer install in an alpha project.
+
+### Fixed
+
+* Accelerations and gyro rates YAMS works out from changes over time were 1000 times too small. This affected `getMechanismAcceleration()` on a SPARK, Nova or A301, the rotor acceleration of simulated arms and elevators, and a swerve or mecanum drive's angular velocity skew correction when no gyro velocity is configured. WPILib 2027 measures time in nanoseconds, and YAMS still read it as microseconds.
 
 ## 2026.12.18
 
