@@ -1,6 +1,6 @@
 # Migrating to YAMS 2027
 
-YAMS 2027 is built on WPILib 2027 (`2027_alpha7`) and runs on the SystemCore. Migrating a 2026
+YAMS 2027 is built on WPILib 2027 (`2027.1-1.0-beta`) and runs on the SystemCore. Migrating a 2026
 robot project means updating WPILib and the vendor libraries, installing a new YAMS vendordep,
 changing imports for the package split, and fixing a handful of renamed APIs. Each step is
 covered below, with a [checklist](#checklist) at the end.
@@ -45,8 +45,8 @@ the Commands v2 vendordep. Maven artifacts are served from `https://cdn.yassrobo
 replace any `yet-another-software-suite.github.io` maven or vendordep URL in your project.
 
 For offline installs, download `<version>-YAMS-Offline.zip` from the GitHub release and extract
-it into the WPILib `2027_alpha7` home folder (`C:\Users\Public\wpilib\2027_alpha7` on Windows,
-`~/wpilib/2027_alpha7` on macOS and Linux).
+it into the WPILib `2027` home folder (`C:\Users\Public\wpilib\2027` on Windows,
+`~/wpilib/2027` on macOS, `~/.local/share/wpilib/2027` on Linux).
 
 ## The core/commands2/commands3 split
 
@@ -333,7 +333,7 @@ requires the drive, so the default drive command pauses while it runs.
 
 ## Checklist
 
-1. Update the project to WPILib 2027 (`2027_alpha7`), Java 25 and the 2027 vendor libraries, and
+1. Update the project to WPILib 2027 (`2027.1-1.0-beta`), Java 25 and the 2027 vendor libraries, and
    flash SPARK MAX and SPARK Flex firmware 27.0.0.
 2. Replace `edu.wpi.first.*` imports with `org.wpilib.*`, and pass a CAN bus to vendor device
    constructors.
